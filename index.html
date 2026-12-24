@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>README Steroid — Form in, polished README markdown out</title>
+<meta name="description" content="Fill a short form and get a structured README with badges, problem/result framing, feature list and install steps — previewed live, downloadable as markdown.">
+<style>
+:root{--accent:#334155;--accent2:#0891b2;--ink:#17202b;--muted:#5b6b7d;--bg:#f4f6fb;--card:#fff;--line:#dbe3ee;--ok:#137a4a;--bad:#b42318;--warn:#9a6700;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent)}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9;border-radius:8px}
+header{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;padding:28px 20px 34px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}header .wrap{padding:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800;opacity:.92}
+h1{margin:6px 0 6px;font-size:clamp(30px,5vw,48px);line-height:1.05}header p{margin:0;max-width:760px;font-size:17px;opacity:.96}
+main{padding:20px 0 44px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px rgba(20,35,60,.06);min-width:0}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:16px 0 6px;font-size:16px}.muted{color:var(--muted)}.small{font-size:13px}
+label{display:block;font-weight:650;margin:12px 0 4px}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #b9c6d8;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+input[type=color]{height:44px;padding:4px}input[type=range]{padding:0}textarea{min-height:110px;resize:vertical}textarea.code,pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:#101827;color:#e8eef8;border-radius:12px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 130px}.row .shrink{flex:0 1 auto}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:750;cursor:pointer;font:inherit;text-decoration:none}
+button.secondary{background:#e8eef7;color:var(--ink);border:1px solid var(--line)}button.danger{background:#fee4e2;color:#7a271a}
+button:hover{filter:brightness(1.06)}:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar button{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:#e8eef7;font-size:12px;font-weight:750;margin:2px}
+.pill.ok{background:#dcfae6;color:#05603a}.pill.bad{background:#fee4e2;color:#912018}.pill.warn{background:#fef0c7;color:#93370d}
+.bar{height:12px;background:#e8eef7;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fbfcfe}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:550}.check input{width:auto;margin-top:4px}
+footer{color:var(--muted);padding:22px 0 34px;font-size:14px}
+@media(max-width:640px){header{padding:22px 14px}main .wrap{padding:0 10px}.card{padding:14px}button{min-height:44px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><div class="eyebrow">Documentation builder</div><h1>README Steroid</h1><p>Fill a short form and get a structured README with badges, problem/result framing, feature list and install steps — previewed live, downloadable as markdown.</p></div></header>
+<main id="main"><div class="wrap">
+<div class="toolbar" role="group" aria-label="Data actions">
+<button type="button" id="btnSample" class="secondary">Load sample</button>
+<button type="button" id="btnExport" class="secondary">Export JSON</button>
+<label class="btn secondary shrink" style="margin:0">Import JSON<input id="fileImport" type="file" accept="application/json,.json" hidden></label>
+<button type="button" id="btnReset" class="danger">Reset saved data</button>
+<span id="status" role="status" aria-live="polite" class="muted small"></span></div>
+
+<div class="grid">
+<section class="card" aria-labelledby="h-form"><h2 id="h-form">Project details</h2>
+<label for="rTitle">Project title</label><input id="rTitle">
+<label for="rTagline">Tagline (one line)</label><input id="rTagline">
+<label for="rRepo">Repository (owner/name, for badges)</label><input id="rRepo" placeholder="owner/repository">
+<label for="rProblem">Problem</label><textarea id="rProblem" rows="3"></textarea>
+<label for="rResult">Result</label><textarea id="rResult" rows="3"></textarea>
+<label for="rFeatures">Features (one per line)</label><textarea id="rFeatures" rows="5"></textarea>
+<label for="rTry">Try it — steps (one per line)</label><textarea id="rTry" rows="4"></textarea>
+<label for="rUsage">Usage example (optional, code or text)</label><textarea id="rUsage" class="code" rows="4"></textarea>
+<label for="rRoadmap">Roadmap (one per line, optional)</label><textarea id="rRoadmap" rows="3"></textarea>
+<h3>Badges</h3><div id="badgeBox"></div>
+<h3>Sections</h3><div id="sectionBox"></div>
+</section>
+<section class="card" aria-labelledby="h-out"><h2 id="h-out">Preview &amp; markdown</h2>
+<div class="kpis"><div class="kpi"><b id="kWords">0</b><span>words</span></div><div class="kpi"><b id="kLines">0</b><span>lines</span></div><div class="kpi"><b id="kSections">0</b><span>sections</span></div></div>
+<h3>Rendered preview</h3><div id="preview" style="border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto"></div>
+<label for="mdOut">Markdown</label><textarea id="mdOut" class="code" rows="16" readonly></textarea>
+<div class="toolbar"><button type="button" id="btnCopy">Copy markdown</button><button type="button" id="btnDownload" class="secondary">Download README.md</button></div>
+</section></div>
+
+</div></main>
+<footer><div class="wrap">Runs entirely in your browser. Your data stays in local storage on this device; export a JSON backup before clearing browser data. Generated markdown is plain GitHub-flavoured markdown you can edit anywhere.</div></footer>
+<script id="logic">
+
+const Logic=(()=>{
+function slugify(s){return String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'project'}
+function lines(s){return String(s||'').split('\n').map(x=>x.trim()).filter(Boolean)}
+function bulletList(s){return lines(s).map(x=>'- '+(x.startsWith('- ')?x.slice(2):x)).join('\n')}
+function numberedList(s){return lines(s).map((x,i)=>`${i+1}. ${x.replace(/^\d+[.)]\s*/,'')}`).join('\n')}
+const BADGES={
+ stars:{label:'GitHub stars',md:r=>`[![GitHub stars](https://img.shields.io/github/stars/${r}?style=flat)](https://github.com/${r}/stargazers)`},
+ issues:{label:'Open issues',md:r=>`[![Open issues](https://img.shields.io/github/issues/${r})](https://github.com/${r}/issues)`},
+ lastCommit:{label:'Last commit',md:r=>`[![Last commit](https://img.shields.io/github/last-commit/${r})](https://github.com/${r}/commits)`},
+ version:{label:'Version 1.0.0',md:()=>`![Version](https://img.shields.io/badge/version-1.0.0-blue)`},
+ status:{label:'Status: active',md:()=>`![Status](https://img.shields.io/badge/status-active-success)`},
+ prs:{label:'PRs welcome',md:r=>`[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](https://github.com/${r}/pulls)`}};
+function badgeMarkdown(selected,repo){const r=String(repo||'owner/repository').trim()||'owner/repository';
+ return (selected||[]).filter(k=>BADGES[k]).map(k=>BADGES[k].md(r)).join(' ')}
+const SECTIONS=['problem','result','features','try','usage','roadmap'];
+function buildReadme(s){const out=[];const on=k=>!s.sections||s.sections[k]!==false;
+ out.push('# '+(String(s.title||'').trim()||'Project title'));
+ const badges=badgeMarkdown(s.badges,s.repo);if(badges)out.push(badges);
+ if(String(s.tagline||'').trim())out.push('**'+s.tagline.trim()+'**');
+ if(on('problem')&&lines(s.problem).length)out.push('## Problem\n\n'+s.problem.trim());
+ if(on('result')&&lines(s.result).length)out.push('## Result\n\n'+s.result.trim());
+ if(on('features')&&lines(s.features).length)out.push('## Features\n\n'+bulletList(s.features));
+ if(on('try')&&lines(s.trySteps).length)out.push('## Try it\n\n'+numberedList(s.trySteps));
+ if(on('usage')&&String(s.usage||'').trim())out.push('## Usage\n\n```\n'+s.usage.trim()+'\n```');
+ if(on('roadmap')&&lines(s.roadmap).length)out.push('## Roadmap\n\n'+lines(s.roadmap).map(x=>'- [ ] '+x.replace(/^- \[.\]\s*/,'' )).join('\n'));
+ out.push('## Contributing\n\nIssues and pull requests are welcome. Please open an issue first for larger changes so we can discuss the approach.');
+ return out.join('\n\n')+'\n'}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function inlineMd(s){return escapeHtml(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>')
+ .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" rel="noopener">$1</a>')}
+function renderMarkdown(md){const src=String(md).split('\n');let html='',inList=null,inCode=false;
+ const closeList=()=>{if(inList){html+='</'+inList+'>';inList=null}};
+ for(const line of src){if(line.startsWith('```')){closeList();html+=inCode?'</pre>':'<pre>';inCode=!inCode;continue}
+  if(inCode){html+=escapeHtml(line)+'\n';continue}
+  const h=line.match(/^(#{1,3})\s+(.*)/);const li=line.match(/^[-*]\s+(.*)/);const ol=line.match(/^\d+[.)]\s+(.*)/);
+  if(h){closeList();html+=`<h${h[1].length+1}>${inlineMd(h[2])}</h${h[1].length+1}>`}
+  else if(li){if(inList!=='ul'){closeList();html+='<ul>';inList='ul'}html+='<li>'+inlineMd(li[1])+'</li>'}
+  else if(ol){if(inList!=='ol'){closeList();html+='<ol>';inList='ol'}html+='<li>'+inlineMd(ol[1])+'</li>'}
+  else if(line.trim()){closeList();html+='<p>'+inlineMd(line)+'</p>'}}
+ closeList();if(inCode)html+='</pre>';return html}
+function stats(md){return{words:String(md).split(/\s+/).filter(Boolean).length,lines:String(md).split('\n').length,
+ sections:(String(md).match(/^## /gm)||[]).length}}
+const SAMPLE={title:'Widget Forge',tagline:'Build small widgets in minutes, no build step.',
+ repo:'owner/widget-forge',
+ problem:'Small internal tools take days to scaffold, so teams keep using spreadsheets long past their limits.',
+ result:'A single-file widget builder that produces a working page you can open, share and adapt immediately.',
+ features:'Drag-free form builder\nLive preview\nExport to a single HTML file\nWorks offline',
+ trySteps:'Open index.html in your browser\nClick Load sample\nChange the fields and watch the preview\nDownload your widget',
+ usage:'Open the file, edit, export. No install needed.',
+ roadmap:'More widget templates\nTheme presets',
+ badges:['stars','lastCommit','prs','status'],
+ sections:{problem:true,result:true,features:true,try:true,usage:true,roadmap:true}};
+return{slugify,lines,bulletList,numberedList,BADGES,badgeMarkdown,SECTIONS,buildReadme,escapeHtml,renderMarkdown,stats,SAMPLE};
+})();
+
+</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setStatus(m){$('#status').textContent=m}
+function download(name,text,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);setStatus('Copied to clipboard.')}catch(e){setStatus('Copy failed — select the text and copy manually.')}}
+
+const KEY='readme-steroid-v1';let state=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(JSON.stringify(Logic.SAMPLE));
+const FIELDS={rTitle:'title',rTagline:'tagline',rRepo:'repo',rProblem:'problem',rResult:'result',rFeatures:'features',rTry:'trySteps',rUsage:'usage',rRoadmap:'roadmap'};
+$('#badgeBox').innerHTML=Object.entries(Logic.BADGES).map(([k,b])=>`<label class="check"><input type="checkbox" data-badge="${k}"><span>${b.label}</span></label>`).join('');
+$('#sectionBox').innerHTML=Logic.SECTIONS.map(k=>`<label class="check"><input type="checkbox" data-section="${k}"><span style="text-transform:capitalize">${k==='try'?'Try it':k}</span></label>`).join('');
+function sync(){for(const[id,k]of Object.entries(FIELDS))$('#'+id).value=state[k]||'';
+ $$('[data-badge]').forEach(cb=>cb.checked=(state.badges||[]).includes(cb.dataset.badge));
+ $$('[data-section]').forEach(cb=>cb.checked=!state.sections||state.sections[cb.dataset.section]!==false)}
+function render(){const md=Logic.buildReadme(state);$('#mdOut').value=md;$('#preview').innerHTML=Logic.renderMarkdown(md);
+ const st=Logic.stats(md);$('#kWords').textContent=st.words;$('#kLines').textContent=st.lines;$('#kSections').textContent=st.sections;
+ localStorage.setItem(KEY,JSON.stringify(state))}
+for(const[id,k]of Object.entries(FIELDS))$('#'+id).addEventListener('input',e=>{state[k]=e.target.value;render()});
+$$('[data-badge]').forEach(cb=>cb.onchange=()=>{state.badges=$$('[data-badge]').filter(x=>x.checked).map(x=>x.dataset.badge);render()});
+$$('[data-section]').forEach(cb=>cb.onchange=()=>{state.sections=state.sections||{};state.sections[cb.dataset.section]=cb.checked;render()});
+$('#btnCopy').onclick=()=>copyText($('#mdOut').value);
+$('#btnDownload').onclick=()=>download('README.md',$('#mdOut').value,'text/markdown');
+$('#btnSample').onclick=()=>{state=JSON.parse(JSON.stringify(Logic.SAMPLE));sync();render();setStatus('Sample loaded.')};
+$('#btnExport').onclick=()=>download('readme-steroid.json',JSON.stringify(state,null,2),'application/json');
+$('#fileImport').onchange=async e=>{try{state=Object.assign(JSON.parse(JSON.stringify(Logic.SAMPLE)),JSON.parse(await e.target.files[0].text()));sync();render();setStatus('Imported.')}catch(_){setStatus('Import failed: invalid JSON.')}};
+$('#btnReset').onclick=()=>{localStorage.removeItem(KEY);state={title:'',tagline:'',repo:'',problem:'',result:'',features:'',trySteps:'',usage:'',roadmap:'',badges:[],sections:{}};sync();render();setStatus('Blank form — start with the title and problem.')};
+sync();render();
+
+</script></body></html>

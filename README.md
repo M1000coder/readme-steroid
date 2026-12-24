@@ -2,7 +2,10 @@
 
 ![README Steroid hero](assets/hero.svg)
 
-**Form in, polished README markdown out**
+**A README that sells the project before anyone reads the code.**
+
+> Proof: Problem → Result → Try structure, badge builder and toggleable sections with a live preview of the exact markdown.
+> **Try it: open `index.html`, fill the form, copy the markdown.**
 
 Fill a short form and get a structured README with badges, problem/result framing, feature list and install steps — previewed live, downloadable as markdown.
 
